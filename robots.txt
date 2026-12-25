@@ -1,0 +1,6 @@
+# TEST verzija sajta: indeksiranje je iskljuceno meta oznakom "noindex" u index.html.
+# Ovde je pristup dozvoljen da bi pretrazivaci tu oznaku mogli da procitaju.
+User-agent: *
+Allow: /
+
+Sitemap: https://luka2454.github.io/gold-vet/sitemap.xml
