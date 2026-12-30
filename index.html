@@ -378,7 +378,8 @@ section.dark .ph{background:#2E2620;color:#B5ACA2}
 .chips li{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:14px 6px;font-size:14px;font-weight:500;line-height:1.25;background:#fff;min-width:0;overflow-wrap:anywhere}
 .chips li .ico{width:22px;height:22px}
 .m-only{display:none}
-@media (max-width:768px) and (prefers-reduced-motion:no-preference){html.rv-on .rv{opacity:0;transform:translateY(18px);transition:opacity .6s cubic-bezier(.22,.61,.36,1) var(--d,0s),transform .6s cubic-bezier(.22,.61,.36,1) var(--d,0s)}html.rv-on .rv.in{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){html.rv-on .rv{opacity:0;transform:translateY(14px);transition:opacity .55s cubic-bezier(.22,.61,.36,1) var(--d,0s),transform .55s cubic-bezier(.22,.61,.36,1) var(--d,0s)}html.rv-on .rv.in{opacity:1;transform:none}}
+@media (max-width:768px) and (prefers-reduced-motion:no-preference){html.rv-on .rv{transform:translateY(18px);transition-duration:.6s}}
 #tim figcaption .nm{display:inline-flex;align-items:center;gap:10px}
 #tim figcaption .nm::before{content:'';width:18px;height:2px;border-radius:1px;background:var(--gold);flex:none}
 #tim img.tm-ph{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:8px;background:#E7E1D7}
@@ -958,9 +959,9 @@ footer .lang button[aria-pressed="true"]{color:#fff}
     });
   });
 
-  /* ---------- mobilni: blago pojavljivanje sekcija pri skrolu ---------- */
+  /* ---------- blago pojavljivanje sekcija pri skrolu (svi ekrani) ---------- */
   (function(){
-    if(!window.IntersectionObserver||!matchMedia('(max-width:768px)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    if(!window.IntersectionObserver||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     var sel=['#hitno .zC > div > *','.u-head > *','.svcs','.svc-dots','.aB > div:first-child > *','.mosaic > img','.team-txt > *','.team-grid > figure','.rv-head > *','.rv-main','.rv-ctrl','#kontakt .kontakt > div > *','footer .cols > div'];
     var els=[].slice.call(document.querySelectorAll(sel.join(',')));
     var vh=innerHeight;
